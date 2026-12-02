@@ -1,7 +1,7 @@
 {
   "name": "OpenGate Levi Edition",
   "short_name": "OpenGate",
-  "description": "Local-first filmmaking production management: screenplay, shot lists, storyboards, schedules and documents.",
+  "description": "Free, open-source production management: script, breakdown, stripboard, call sheets, boards \u2014 one synced project.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -25,5 +25,14 @@
       "purpose": "maskable"
     }
   ],
-  "id": "./"
+  "file_handlers": [
+    {
+      "action": "./",
+      "accept": {
+        "application/octet-stream": [
+          ".opengate"
+        ]
+      }
+    }
+  ]
 }
