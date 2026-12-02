@@ -39,3 +39,10 @@ Nothing beyond the version string and the old "Saved in this browser" hint that 
 2. Port items 1–9 as a single, reviewable "1.1.0-alpha.2 reconstruction" commit, rebuild, and re-run this string/CSS comparison until it shows only hash noise.
 3. Fix the sunrise timezone bug, or at least pin `TZ` in the test, so CI is green on any machine.
 4. Then start Milestone 1.
+
+## Outcome (2026-12-02)
+The 1.0.2 source is in `DimApple/OpenGateLEv3` (`main` = untouched baseline). Branch `claude/quirky-johnson-j09lmr` reconstructs 1.1.0-alpha.2:
+- **Corrections to the table above:** items 5 (responsive tables) and 8 (Project Folders) already existed in 1.0.2. They were false positives caused by different minifier output.
+- **Found later, from the changelog bundled inside the deployed app:** the Levi shell is used in wide web windows, not only the desktop app. The phone drawer hides Settings when a share link forbids Setup. 1.0.2 also gave the phone drawer the *unfiltered* tab list, so "Show all tabs" listed tabs a share link hides. That is fixed.
+- **Verification:** built CSS is byte-identical to the deployed CSS. The JS has the same token and identifier counts. Headless-browser runs of the rebuild and the deployed site behave identically, with 0 differing pixels on three screens.
+- **Not restored:** the original web-only build target and its tests. Phone access to Office templates is unverified.
