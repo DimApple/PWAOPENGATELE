@@ -1,21 +1,15 @@
 # Milestone 0: Codebase Audit and Architecture Assessment
 OpenGateLE expansion (OpenSet + OpenPlot), audited 2026-12-02
 
-## 0. Verdict: blocked on source code
+## 0. Verdict (revised after the 1.0.2 source arrived)
 
-**This audit found no implementation work that can safely start yet.** The brief's assumptions don't match the code, and the source for the build you actually ship is not in any repository this session can reach.
+> **Correction.** The first draft of this section said there was no Electron app and no source for the Levi Edition. Both claims were wrong; they described only what this session could see at the time. The uploaded `OpenGate-1.0.2-Source` contains the Levi tree, including an **Electron 45 desktop wrapper** (`desktop/main.cjs`, a custom `opengate://` protocol, `@electron/packager`) plus Flatpak and Windows NSIS packaging. See `docs/M0-source-reconciliation.md`.
 
-| Brief assumes | What exists |
-|---|---|
-| Electron desktop app | **React 18 + TypeScript + Vite PWA.** No Electron, no `main` process, no IPC. It is installable as a PWA and runs offline through a service worker. |
-| Source in `PWAOPENGATELE` | `PWAOPENGATELE` holds **only the minified, compiled bundle** (`assets/*.js`, about 8.7 MB): no `package.json`, no source, no sourcemaps, no tests. It's a GitHub Pages deploy target. |
-| Source = deployed app | The only source available is `DimApple/opengateleviedition`, a fork of upstream Open Gate at **v0.9.0 (2026-11-03)**. The deployed build is **`1.1.0-alpha.2`** and contains Levi-specific code (`levi-plan-tabs`, a `PlanWorkspace` with Shot List/Split views, the "OpenGate Levi Edition" title). **None of that Levi code exists in the fork.** |
-| `.levi` archive format | Not present in the source or in the bundle. Project files are `.opengate` (with `.slateline` as the legacy name). |
-| Resolve-style bottom navigation | v0.9.0 uses a **left sidebar** and classic menus. Whatever the Levi build does, its source can't be seen. |
+**Architecture:** a React/TS/Vite web app that ships two ways: as a PWA (this repo) and as an Electron desktop shell around the same `dist/`. Both store data in IndexedDB. Project files use the `.opengate` extension. **No `.levi` format exists yet.**
 
-**Required before Milestone 1:** push the real source of `1.1.0-alpha.2` (the Levi Edition working tree) to a repository, or confirm it's lost. Do not develop on the v0.9.0 fork if a newer Levi tree exists: every change made there would have to be hand-merged into code nobody has reviewed. Hand-patching minified bundles is not an option. It is unreviewable, it breaks on every rebuild, and it violates engineering rules 1 and 2 of the brief.
+**Source status:** 1.0.2 rebuilds to within a small, fully itemised delta of the deployed 1.1.0-alpha.2. That delta is a PWA/mobile layer (see the reconciliation doc). The 1.0.2 tree is a sound baseline once that delta is ported. **The tree has no git history and lives in no repository.** Fix that first.
 
-Everything below describes the **v0.9.0 source**. Use it as the baseline for planning, and check it against the Levi tree once that tree turns up.
+Sections 1–6 below were written against upstream v0.9.0. The model, persistence and Shot Designer findings carry over to 1.0.2 unchanged (`SCHEMA_VERSION` is still 5, and `migrate.ts` and `ShotDesignerTab` are structurally the same). 1.0.2 adds a workspace shell (`PlanWorkspace`, `levi-workspaces`, Focus Mode, resizable navigator/inspector), the Office/PDF tools, and serialised saves with a Save Failed status.
 
 ## 1. Stack and entry points
 
