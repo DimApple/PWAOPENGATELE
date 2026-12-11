@@ -13,9 +13,17 @@
         var t = JSON.parse(localStorage.getItem('slateline.theme') || '{}').mode || 'dark';
         document.documentElement.dataset.theme = t === 'system' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : t;
       } catch (e) { document.documentElement.dataset.theme = 'dark'; }
+      // iPhone/iPad Safari zooms the page whenever you tap a field with text under 16px. Turn that
+      // auto-zoom off on Apple touch devices only (pinch-zoom still works there; Android is left alone).
+      try {
+        if (/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) {
+          var vp = document.querySelector('meta[name=viewport]');
+          if (vp) vp.content += ', maximum-scale=1';
+        }
+      } catch (e) {}
     </script>
-    <script type="module" crossorigin src="./assets/index-BKQFmf86.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Bg7Wrryi.css">
+    <script type="module" crossorigin src="./assets/index-DL1duHD6.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BxM9aRaj.css">
   </head>
   <body>
     <div id="root"></div>
